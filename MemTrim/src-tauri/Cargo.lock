@@ -16,7 +16,6 @@ dependencies = [
  "once_cell",
  "page_size",
  "parking_lot 0.13.0",
- "rand 0.10.5",
  "rusttype",
  "scopeguard",
  "serde",

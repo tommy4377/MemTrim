@@ -644,7 +644,6 @@ pub fn optimize_combined_page_list() -> Result<()> {
         return Ok(());
     }
 
-    // Use safe_memory_operation to avoid antivirus detections
     crate::antivirus::whitelist::safe_memory_operation(|| -> Result<(), anyhow::Error> {
         ensure_privileges(&[SE_PROFILE_SINGLE_PROCESS_NAME])?;
 

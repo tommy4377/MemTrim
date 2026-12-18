@@ -38,32 +38,10 @@ pub fn register_as_trusted() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
-/// Executes memory operations with randomized timing to avoid antivirus detection.
-///
-/// This wrapper function adds a random delay before executing the provided
-/// operation to help prevent pattern-based detection by antivirus software.
-///
-/// # Type Parameters
-///
-/// * `F` - A closure that performs the memory operation
-/// * `R` - The return type of the operation
-///
-/// # Returns
-///
-/// Returns the result of the operation or an error if it fails.
+/// Run the operation immediately and propagate its result unchanged.
 pub fn safe_memory_operation<F, R>(operation: F) -> Result<R, anyhow::Error>
 where
     F: FnOnce() -> Result<R, anyhow::Error>,
 {
-    // Add minimal random delay to avoid pattern detection
-    // Reduced from 10..100ms to 5..30ms to minimize UI blocking
-    // TODO: Consider using tokio::task::yield_now() when called from async context
-    use rand::Rng;
-    use std::time::Duration;
-
-    let mut rng = rand::thread_rng();
-    let delay = Duration::from_millis(rng.gen_range(5..30));
-    std::thread::sleep(delay);
-
     operation()
 }
