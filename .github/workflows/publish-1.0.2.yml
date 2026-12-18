@@ -55,6 +55,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
+          if (git tag --list 'v1.0.2') {
+            Write-Host 'Tag v1.0.2 already exists. Skipping publication.'
+            exit 0
+          }
           git tag v1.0.2 215e381b2084b9dda68fbe602b306a85498f6b20
           git push origin refs/tags/v1.0.2
           $notes = @(
