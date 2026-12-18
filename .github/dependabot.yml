@@ -9,6 +9,9 @@ updates:
       frontend-dependencies:
         patterns:
           - "*"
+        # Review TypeScript separately so peer constraints cannot block the group.
+        exclude-patterns:
+          - "typescript"
 
   - package-ecosystem: cargo
     directory: /MemTrim/src-tauri
