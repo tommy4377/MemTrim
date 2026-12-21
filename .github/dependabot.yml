@@ -5,6 +5,10 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
+    # TypeScript 7.0.2 conflicts with the ESLint and Svelte peer ranges.
+    ignore:
+      - dependency-name: "typescript"
+        versions: ["7.0.2"]
     groups:
       frontend-dependencies:
         patterns:
